@@ -15,10 +15,10 @@ handoffs and token tracking.
 [![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](https://react.dev/)
 [![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)](https://vite.dev/)
 [![Claude Code](https://img.shields.io/badge/Powered%20by-Claude%20Code-D97757?logo=anthropic&logoColor=white)](https://docs.claude.com/en/docs/claude-code/overview)
-[![Tests](https://img.shields.io/badge/tests-28%20passing-brightgreen)](#-testing)
+[![Tests](https://img.shields.io/badge/tests-29%20passing-brightgreen)](#-testing)
 [![Release](https://img.shields.io/github/v/tag/Pembu/AgentStudio?label=release&color=orange)](https://github.com/Pembu/AgentStudio/tags)
 
-[**▶ Live demo**](https://agent-studio-demo.onrender.com) ·
+[**▶ Live demo**](https://agent-studio-ecru.vercel.app/) ·
 [**Quick start**](#-quick-start) ·
 [**Compatibility**](#-requirements-and-compatibility) ·
 [**Screenshots**](#-screenshots) ·
@@ -37,11 +37,10 @@ and the Integrator checks everything and reports. Tokens update live. (Recorded 
 </div>
 
 > [!NOTE]
-> **[Try the live demo](https://agent-studio-demo.onrender.com)**: click through the whole UI in
+> **[Try the live demo](https://agent-studio-ecru.vercel.app/)**: click through the whole UI in
 > your browser. The agents there are **simulated**, so no code is written and nothing is billed.
 > To build real apps, [run it on your own computer](#-quick-start) with **Claude Code** and your
-> own **Claude plan or Anthropic API key**. The free demo sleeps when idle, so the first visit
-> can take about a minute to load.
+> own **Claude plan or Anthropic API key**.
 
 ---
 
@@ -808,3 +807,7 @@ Built with [Claude Code](https://docs.claude.com/en/docs/claude-code/overview) �
 If Agent Studio helped you, consider giving it a ⭐
 
 </div>
+
+## 📄 License
+
+[MIT](LICENSE) © 2026 Pemba C Sherpa
