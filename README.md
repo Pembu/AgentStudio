@@ -799,6 +799,10 @@ Contributions are welcome:
 
 Bug reports and ideas go in [Issues](https://github.com/Pembu/AgentStudio/issues).
 
+## 📄 License
+
+[MIT](LICENSE) © 2026 Pemba C Sherpa
+
 ---
 
 <div align="center">
@@ -807,7 +811,3 @@ Built with [Claude Code](https://docs.claude.com/en/docs/claude-code/overview) �
 If Agent Studio helped you, consider giving it a ⭐
 
 </div>
-
-## 📄 License
-
-[MIT](LICENSE) © 2026 Pemba C Sherpa
