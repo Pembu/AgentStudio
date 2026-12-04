@@ -1,0 +1,17 @@
+# Render Blueprint for the public portfolio demo: Dashboard → New → Blueprint → pick this repo.
+# Agents are simulated (backend/demo_claude.py): no password, no API key, nothing billed.
+# For real agents behind a password, use render-private.yaml instead.
+services:
+  - type: web
+    name: agent-studio-demo
+    runtime: docker
+    plan: free               # sleeps when idle; the first visit after a nap takes ~1 minute
+    healthCheckPath: /healthz
+    numInstances: 1          # run state lives in memory; don't scale out
+    envVars:
+      - key: STUDIO_DEMO
+        value: "1"
+      - key: STUDIO_MAX_ACTIVE_RUNS
+        value: "5"
+      - key: STUDIO_REPO_URL
+        value: https://github.com/Pembu/AgentStudio

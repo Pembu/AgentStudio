@@ -19,6 +19,9 @@ CLAUDE_BIN = os.environ.get("CLAUDE_BIN", "claude")
 # Tools the agents may use without asking. Bash is needed to install packages and run builds.
 ALLOWED_TOOLS = "Read,Write,Edit,MultiEdit,Glob,Grep,Bash,TodoWrite"
 
+# Server settings agents have no business reading (ANTHROPIC_API_KEY stays: claude needs it).
+HIDDEN_ENV = {"STUDIO_PASSWORD", "STUDIO_PASSWORD_HASH"}
+
 MAX_TEXT = 1500  # characters of agent text kept per activity line
 
 
@@ -180,7 +183,7 @@ async def run_agent(
     try:
         # The prompt goes in on stdin so it can never be mistaken for a command-line flag.
         proc = await asyncio.create_subprocess_exec(
-            *cmd, cwd=cwd,
+            *cmd, cwd=cwd, env={k: v for k, v in os.environ.items() if k not in HIDDEN_ENV},
             stdin=asyncio.subprocess.PIPE, stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.PIPE,
             limit=32 * 1024 * 1024,  # a single stream-json line can be large
         )

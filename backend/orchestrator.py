@@ -333,3 +333,14 @@ def get_run(run_id: str) -> Run | None:
 
 def list_runs() -> list[dict]:
     return [r.summary() for r in sorted(_runs.values(), key=lambda r: r.created_at, reverse=True)]
+
+
+def all_runs() -> list[Run]:
+    return list(_runs.values())
+
+
+def prune(keep: int) -> None:
+    """Forget the oldest finished runs so at most `keep` remain (used by the public demo)."""
+    done = sorted((r for r in _runs.values() if r.finished), key=lambda r: r.created_at)
+    for run in done[:max(0, len(_runs) - keep + 1)]:
+        del _runs[run.id]

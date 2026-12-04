@@ -15,7 +15,7 @@ function useTicker(active) {
   }, [active]);
 }
 
-export default function RunView({ id }) {
+export default function RunView({ id, demo }) {
   const [run, setRun] = useState(null);
   const [error, setError] = useState("");
   const [selected, setSelected] = useState(null);
@@ -46,7 +46,7 @@ export default function RunView({ id }) {
   const finalReport = run.status === "done" ? run.agents.at(-1)?.handoff : "";
 
   async function stop() {
-    if (confirm("Stop this build? Running agents are terminated; files written so far are kept.")) {
+    if (confirm(demo ? "Stop this simulated build?" : "Stop this build? Running agents are terminated; files written so far are kept.")) {
       setRun(await cancelRun(id));
     }
   }
@@ -67,10 +67,14 @@ export default function RunView({ id }) {
             <span><b>Frontend</b> {run.layers.frontend}</span>
             <span><b>Database</b> {run.layers.database}</span>
           </div>
-          <div className="rh-path">
-            <code>{run.project_dir}</code>
-            <button className="btn btn-ghost btn-sm" onClick={() => navigator.clipboard?.writeText(run.project_dir)}>Copy path</button>
-          </div>
+          {demo ? (
+            <p className="muted rh-path">Simulated build: no files are written in the demo.</p>
+          ) : (
+            <div className="rh-path">
+              <code>{run.project_dir}</code>
+              <button className="btn btn-ghost btn-sm" onClick={() => navigator.clipboard?.writeText(run.project_dir)}>Copy path</button>
+            </div>
+          )}
           {error && <p className="alert">{error}</p>}
           {run.status === "failed" && <p className="alert">Build failed: {run.error}</p>}
         </section>
@@ -112,7 +116,7 @@ export default function RunView({ id }) {
         </section>
       </div>
 
-      <TokenPanel run={run} />
+      <TokenPanel run={run} demo={demo} />
     </main>
   );
 }

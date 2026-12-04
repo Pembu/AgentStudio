@@ -15,10 +15,12 @@ handoffs and token tracking.
 [![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](https://react.dev/)
 [![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)](https://vite.dev/)
 [![Claude Code](https://img.shields.io/badge/Powered%20by-Claude%20Code-D97757?logo=anthropic&logoColor=white)](https://docs.claude.com/en/docs/claude-code/overview)
-[![Tests](https://img.shields.io/badge/tests-21%20passing-brightgreen)](#-testing)
+[![Tests](https://img.shields.io/badge/tests-28%20passing-brightgreen)](#-testing)
 [![Release](https://img.shields.io/github/v/tag/Pembu/AgentStudio?label=release&color=orange)](https://github.com/Pembu/AgentStudio/tags)
 
+[**▶ Live demo**](https://agent-studio-demo.onrender.com) ·
 [**Quick start**](#-quick-start) ·
+[**Compatibility**](#-requirements-and-compatibility) ·
 [**Screenshots**](#-screenshots) ·
 [**How it works**](#-how-it-works) ·
 [**API**](#-api-reference) ·
@@ -33,6 +35,13 @@ handoffs and token tracking.
 and the Integrator checks everything and reports. Tokens update live. (Recorded in demo mode.)</sub>
 
 </div>
+
+> [!NOTE]
+> **[Try the live demo](https://agent-studio-demo.onrender.com)**: click through the whole UI in
+> your browser. The agents there are **simulated**, so no code is written and nothing is billed.
+> To build real apps, [run it on your own computer](#-quick-start) with **Claude Code** and your
+> own **Claude plan or Anthropic API key**. The free demo sleeps when idle, so the first visit
+> can take about a minute to load.
 
 ---
 
@@ -156,17 +165,47 @@ Usage by type, by agent, context-window fill and cost.
 
 ---
 
-## 🚀 Quick start
+## ✅ Requirements and compatibility
 
-### Prerequisites
+To build real apps you need **your own Claude access**: the hosted demo can't do it for you.
 
 | Requirement | Why |
 |---|---|
+| **[Claude Code](https://docs.claude.com/en/docs/claude-code/setup)**, installed and logged in | Every agent is a `claude -p` process |
+| **A Claude plan or API key** | Claude Pro, Max, Team or Enterprise, or an [Anthropic API key](https://console.anthropic.com/). Builds use your plan's limits or are billed to your key. |
 | **Python 3.10+** | Runs the FastAPI backend |
-| **Node.js 18+ and npm** | Builds the React UI |
-| **[Claude Code CLI](https://docs.claude.com/en/docs/claude-code/setup)**, logged in | The agents are `claude -p` processes |
+| **Node.js 20.19+ and npm** (22 recommended) | Builds the React UI |
 | **git** (optional) | Commits each agent's work in the generated project |
 | Toolchains for the stacks you pick (optional) | For example `java` + `mvn` for Spring Boot, or `go` for Gin. Without them, agents still write the code but can't build or test it. |
+
+### Compatibility
+
+✅ supported · 🟡 partly supported or untested · ❌ not supported yet
+
+| AI agents | | Notes |
+|---|:-:|---|
+| Claude Code with a Claude subscription (Pro, Max, Team, Enterprise) | ✅ | Uses your plan's limits |
+| Claude Code with an Anthropic API key | ✅ | Billed per token |
+| Claude Code via Amazon Bedrock or Google Vertex AI | 🟡 | Supported by Claude Code; not tested here |
+| Gemini CLI, OpenAI Codex, GitHub Copilot, other agents | ❌ | On the [roadmap](#️-roadmap) |
+
+| Operating system | | Notes |
+|---|:-:|---|
+| macOS | ✅ | Tested |
+| Linux | ✅ | Tested in the Docker image |
+| Windows | 🟡 | Use WSL 2 or Docker; not tested natively |
+
+| Stacks agents can build *and test* | | Notes |
+|---|:-:|---|
+| Python: FastAPI, Django, Flask | ✅ | Needs `python3` |
+| JavaScript / TypeScript: React, Vue, Svelte, Angular, Express, NestJS | ✅ | Needs Node.js |
+| Java, Go, C#, Rust, Ruby, PHP | 🟡 | Needs that toolchain; otherwise agents write the code but can't build it |
+
+The same information is on the **Run it yourself** page of the app.
+
+---
+
+## 🚀 Quick start
 
 ### Install and run
 
@@ -182,10 +221,9 @@ On first run, `start.sh` creates a virtualenv, installs the Python and npm packa
 the UI. Later runs start in seconds.
 
 > [!TIP]
-> **Try it without spending tokens.** This runs a fake Claude that returns realistic, scripted
-> output, which is handy for exploring the UI:
+> **Try it without spending tokens.** Demo mode simulates the agents, just like the live demo:
 > ```bash
-> CLAUDE_BIN=$PWD/tests/fake_claude.py ./start.sh
+> STUDIO_DEMO=1 ./start.sh
 > ```
 
 ---
@@ -402,16 +440,22 @@ numbers with the authoritative totals.
 agent-studio/
 ├── start.sh                  # one-command setup + launch (127.0.0.1:8765)
 ├── requirements.txt          # FastAPI, uvicorn, pytest, httpx
+├── Dockerfile, docker-entrypoint.sh
+├── render.yaml               # Render Blueprint: free public demo (simulated agents)
+├── render-private.yaml       # Render Blueprint: real agents behind a password
 ├── backend/
-│   ├── app.py                # FastAPI app: routes, SSE stream, local-only middleware, serves UI
+│   ├── app.py                # FastAPI app: routes, SSE stream, access middleware, serves UI
 │   ├── orchestrator.py       # Run state, dependency pipeline, handoffs, git commits, history
 │   ├── claude_runner.py      # spawns `claude -p`, parses stream-json, tracks usage
 │   ├── prompts.py            # shared rules, role tasks, brief + handoff prompt template
-│   └── stacks.py             # stack/model catalog, toolchain detection
+│   ├── stacks.py             # stack/model catalog, toolchain detection
+│   ├── demo_claude.py        # simulated `claude` CLI for demo mode
+│   └── passwords.py          # salted password hashes for hosted mode
 ├── frontend/
 │   ├── vite.config.js        # dev server proxies /api → :8765
 │   └── src/
-│       ├── App.jsx           # top bar + hash router
+│       ├── App.jsx           # top bar, demo banner + hash router
+│       ├── About.jsx         # "Run it yourself": requirements + compatibility
 │       ├── NewBuild.jsx      # build form + recent builds
 │       ├── RunView.jsx       # live build page
 │       ├── Pipeline.jsx      # agent graph with status
@@ -433,7 +477,8 @@ agent-studio/
 
 ## 🔌 API reference
 
-All endpoints are under `/api` and accept requests from `localhost` / `127.0.0.1` only.
+All endpoints are under `/api` and accept requests from `localhost` / `127.0.0.1` only, unless
+[hosted](#️-deploy-to-render) with a password or in demo mode.
 
 | Method | Path | Description |
 |---|---|---|
@@ -486,6 +531,11 @@ handoff, activity, todos, usage, timings), `handoffs[]`, `log[]`, `totals` and `
 | `STUDIO_OUTPUT_DIR` | `../generated` | Where generated projects are written |
 | `STUDIO_RUNS_DIR` | `./runs` | Where build history is saved |
 | `FAKE_CLAUDE_MODE` | `ok` | For the fake CLI only: `ok`, `fail_backend` or `slow` |
+| `STUDIO_DEMO` | off | `1` simulates the agents (`backend/demo_claude.py`) and allows public access without a password |
+| `STUDIO_REPO_URL` | this repo | GitHub link shown in the demo banner and on **Run it yourself** |
+| `STUDIO_PASSWORD` | none | Password for hosted use; required on public hostnames unless `STUDIO_DEMO=1` |
+| `STUDIO_ALLOWED_HOSTS` | none | Extra public hostnames (Render's own is added automatically) |
+| `STUDIO_MAX_ACTIVE_RUNS` | `0` (no limit) | Builds that may run at once |
 
 <details>
 <summary><b>Settings that are constants in the code</b></summary>
@@ -594,9 +644,81 @@ Edit `COMMON_RULES` or a role's `task` in `backend/prompts.py`.
   generated `.gitignore` excludes `.env`.
 
 > [!CAUTION]
-> **Don't expose Agent Studio to a network or the internet as it is.** Anyone who can reach it
-> can make agents run commands on the host and spend your Claude usage. Hosting it for others
-> needs authentication, per-user API keys, builds isolated in containers, and rate limits.
+> **Don't expose Agent Studio to a network without a password.** Anyone who can reach it can
+> make agents run commands on the host and spend your Claude usage. Public hostnames are refused
+> unless `STUDIO_PASSWORD` is set; see [Deploy to Render](#️-deploy-to-render).
+
+---
+
+## ☁️ Deploy to Render
+
+There are two Blueprints. Both use the same `Dockerfile`.
+
+| | `render.yaml`: **public demo** | `render-private.yaml`: **real agents** |
+|---|---|---|
+| Agents | Simulated | Real Claude Code agents |
+| Password | None, anyone can use it | Required |
+| Cost | Free plan | Paid plan (for the disk) plus API usage |
+| Good for | Portfolio, showing the UI | Using it yourself from anywhere |
+
+### Browser-only demo on Vercel (free, no server)
+
+The simulation also runs entirely in the browser, so there is no backend and nothing to wake up.
+In Vercel: **Add New → Project**, pick this repo, set **Root Directory** to `frontend`, and deploy.
+`frontend/vercel.json` turns on demo mode (`VITE_DEMO=1`). Builds are saved only in the visitor's
+browser, and a page reload interrupts a running build.
+
+After changing the stacks or agent titles, run `python backend/export_demo_data.py`.
+
+### Public demo (free)
+
+1. Push this repo to GitHub.
+2. In Render: **New → Blueprint**, then pick the repo. It uses `render.yaml`.
+3. Open `https://agent-studio-demo.onrender.com` (or whatever name Render gives it).
+
+The demo needs no secrets. It never has an API key, every visitor sees only their own builds,
+at most 5 builds run at once, and a banner points visitors to this repo to run it for real.
+
+### Real agents behind a password
+
+1. In Render: **New → Blueprint**, pick the repo and set the Blueprint path to
+   `render-private.yaml`.
+2. Enter the two secrets when asked:
+   - `STUDIO_PASSWORD`: the password for the browser login prompt (any username works).
+   - `ANTHROPIC_API_KEY`: an [API key](https://console.anthropic.com/) that builds are billed to.
+3. Open the site and sign in.
+
+What this setup does:
+
+- **Password required.** Every request needs HTTP Basic auth. Without `STUDIO_PASSWORD` the
+  container won't start. The server only gets a salted hash of it. Render's hostname is allowed
+  automatically; add custom domains to `STUDIO_ALLOWED_HOSTS` (comma-separated).
+- **One build at a time.** `STUDIO_MAX_ACTIVE_RUNS=1` stops a second build until the first ends.
+- **Not root.** Agents run as an unprivileged `studio` user and never see the password.
+  They can read `ANTHROPIC_API_KEY`, which Claude Code needs.
+- **Saved to a disk.** Build history and generated projects go to a 5 GB disk at `/data`.
+  Disks need a paid instance type (`starter` or higher).
+- **Python and Node only.** The image includes Python 3.13 and Node 22, so Python and JavaScript
+  stacks can be built and tested. Other stacks (Java, Go, …) are written but not built unless
+  you add their toolchains to the `Dockerfile`.
+- **Single instance.** Live run state is kept in memory, so don't scale above one instance.
+
+> [!CAUTION]
+> Anyone with the password can run commands on the server and spend your API credit. Share it
+> only with people you trust, and set a spend limit on the API key.
+
+### Try either one locally with Docker
+
+```bash
+docker build -t agent-studio .
+# Demo:
+docker run --rm -p 10000:10000 -e PORT=10000 -e STUDIO_DEMO=1 agent-studio
+# Real agents:
+docker run --rm -p 10000:10000 -v studio-data:/data \
+  -e PORT=10000 -e STUDIO_PASSWORD=change-me -e ANTHROPIC_API_KEY=sk-ant-... agent-studio
+```
+
+Then open http://localhost:10000.
 
 ---
 
@@ -642,10 +764,8 @@ partial project is still in `generated/`.
 <details>
 <summary><b>Can I host this on Vercel or Render?</b></summary>
 
-Not on Vercel: its serverless functions can't run long agent processes or keep files. Platforms
-that run long-lived processes, such as Render, Railway, Fly.io or a VPS, can work, but read
-[Security](#-security) first. Use per-user API keys, authentication and isolated builds, and
-don't use a personal Claude subscription to serve other people.
+Not on Vercel: its serverless functions can't run long agent processes or keep files. Render is
+supported; see [Deploy to Render](#️-deploy-to-render).
 
 </details>
 
@@ -663,7 +783,8 @@ roadmap.
 
 - [ ] Provider adapters (Gemini CLI, OpenAI Codex CLI, API-based agents) behind one runner interface
 - [ ] Bring-your-own-API-key mode for hosted use
-- [ ] Docker image and Render / Fly.io deploy configs
+- [x] Docker image and Render deploy config
+- [ ] Fly.io deploy config
 - [ ] Run each build in an isolated container
 - [ ] Resume interrupted builds using the saved session ids
 - [ ] Download a generated project as a zip
