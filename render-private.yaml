@@ -1,0 +1,21 @@
+# Render Blueprint for REAL agents behind a password (paid plan + your API key).
+# Dashboard → New → Blueprint → pick this repo and set the Blueprint path to render-private.yaml.
+# You'll be asked for the two secret values below (sync: false).
+services:
+  - type: web
+    name: agent-studio
+    runtime: docker
+    plan: starter            # persistent disks need a paid instance type
+    healthCheckPath: /healthz
+    numInstances: 1          # run state lives in memory; don't scale out
+    envVars:
+      - key: STUDIO_PASSWORD   # browser login password (any username)
+        sync: false
+      - key: ANTHROPIC_API_KEY # Claude Code bills builds to this key
+        sync: false
+      - key: STUDIO_MAX_ACTIVE_RUNS
+        value: "1"
+    disk:
+      name: data
+      mountPath: /data       # build history (runs/) and generated projects (generated/)
+      sizeGB: 5

@@ -7,7 +7,7 @@ const KINDS = [
   ["output", "Output", "Tokens the model wrote: code, messages and tool calls"],
 ];
 
-export default function TokenPanel({ run }) {
+export default function TokenPanel({ run, demo }) {
   const t = run.totals;
   const max = Math.max(1, ...run.agents.map((a) => a.usage.total));
 
@@ -34,7 +34,7 @@ export default function TokenPanel({ run }) {
       </div>
 
       <div className="tp-cost">
-        <span>Cost (API list price)</span>
+        <span>{demo ? "Simulated cost" : "Cost (API list price)"}</span>
         <b>{usd(t.cost_usd)}</b>
       </div>
 

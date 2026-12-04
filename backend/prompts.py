@@ -5,8 +5,9 @@
 2. Handoff notes: each agent's final reply is pasted into the prompts of the agents that
    depend on it, so they know what was done, what changed, and what is left.
 """
+import os
 
-STUDIO_PORT = 8765  # Agent Studio itself runs here, so generated apps must not use it.
+STUDIO_PORT = int(os.environ.get("PORT", 8765))  # Agent Studio itself runs here, so generated apps must not use it.
 
 COMMON_RULES = f"""
 You are one agent in an automated team building a software project. No human will answer

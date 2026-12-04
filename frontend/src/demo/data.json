@@ -1,0 +1,246 @@
+{
+ "catalog": {
+  "backends": [
+   {
+    "id": "python-fastapi",
+    "language": "Python",
+    "label": "FastAPI",
+    "tools": [
+     "python3"
+    ]
+   },
+   {
+    "id": "python-django",
+    "language": "Python",
+    "label": "Django",
+    "tools": [
+     "python3"
+    ]
+   },
+   {
+    "id": "python-flask",
+    "language": "Python",
+    "label": "Flask",
+    "tools": [
+     "python3"
+    ]
+   },
+   {
+    "id": "java-spring",
+    "language": "Java",
+    "label": "Spring Boot",
+    "tools": [
+     "java",
+     "mvn"
+    ]
+   },
+   {
+    "id": "java-quarkus",
+    "language": "Java",
+    "label": "Quarkus",
+    "tools": [
+     "java",
+     "mvn"
+    ]
+   },
+   {
+    "id": "node-express",
+    "language": "JavaScript (Node.js)",
+    "label": "Express",
+    "tools": [
+     "node"
+    ]
+   },
+   {
+    "id": "node-nestjs",
+    "language": "TypeScript (Node.js)",
+    "label": "NestJS",
+    "tools": [
+     "node"
+    ]
+   },
+   {
+    "id": "go-gin",
+    "language": "Go",
+    "label": "Gin",
+    "tools": [
+     "go"
+    ]
+   },
+   {
+    "id": "csharp-aspnet",
+    "language": "C#",
+    "label": "ASP.NET Core",
+    "tools": [
+     "dotnet"
+    ]
+   },
+   {
+    "id": "rust-axum",
+    "language": "Rust",
+    "label": "Axum",
+    "tools": [
+     "cargo"
+    ]
+   },
+   {
+    "id": "ruby-rails",
+    "language": "Ruby",
+    "label": "Rails",
+    "tools": [
+     "ruby"
+    ]
+   },
+   {
+    "id": "php-laravel",
+    "language": "PHP",
+    "label": "Laravel",
+    "tools": [
+     "php",
+     "composer"
+    ]
+   }
+  ],
+  "frontends": [
+   {
+    "id": "react-vite",
+    "language": "JavaScript",
+    "label": "React (Vite)",
+    "tools": [
+     "node"
+    ]
+   },
+   {
+    "id": "react-vite-ts",
+    "language": "TypeScript",
+    "label": "React + TypeScript (Vite)",
+    "tools": [
+     "node"
+    ]
+   },
+   {
+    "id": "angular",
+    "language": "TypeScript",
+    "label": "Angular",
+    "tools": [
+     "node"
+    ]
+   },
+   {
+    "id": "vue-vite",
+    "language": "JavaScript",
+    "label": "Vue (Vite)",
+    "tools": [
+     "node"
+    ]
+   },
+   {
+    "id": "svelte-vite",
+    "language": "JavaScript",
+    "label": "Svelte (Vite)",
+    "tools": [
+     "node"
+    ]
+   },
+   {
+    "id": "nextjs",
+    "language": "TypeScript",
+    "label": "Next.js",
+    "tools": [
+     "node"
+    ]
+   },
+   {
+    "id": "vanilla",
+    "language": "HTML/CSS/JS",
+    "label": "Plain HTML + JS",
+    "tools": []
+   }
+  ],
+  "databases": [
+   {
+    "id": "sqlite",
+    "label": "SQLite (file, no server)"
+   },
+   {
+    "id": "postgres",
+    "label": "PostgreSQL"
+   },
+   {
+    "id": "mysql",
+    "label": "MySQL"
+   },
+   {
+    "id": "mongodb",
+    "label": "MongoDB"
+   },
+   {
+    "id": "memory",
+    "label": "In-memory (no persistence)"
+   }
+  ],
+  "models": [
+   {
+    "id": "",
+    "label": "Claude Code default"
+   },
+   {
+    "id": "opus",
+    "label": "Opus (most capable)"
+   },
+   {
+    "id": "sonnet",
+    "label": "Sonnet (balanced)"
+   },
+   {
+    "id": "haiku",
+    "label": "Haiku (fastest, cheapest)"
+   }
+  ],
+  "toolchains": {
+   "python3": true,
+   "java": true,
+   "mvn": true,
+   "node": true,
+   "go": true,
+   "dotnet": true,
+   "cargo": true,
+   "ruby": true,
+   "php": true,
+   "composer": true
+  }
+ },
+ "agents": [
+  {
+   "role": "architect",
+   "depends_on": [],
+   "title": "Architect",
+   "summary": "Plans features, data model and the API contract"
+  },
+  {
+   "role": "backend",
+   "depends_on": [
+    "architect"
+   ],
+   "title": "Backend builder",
+   "summary": "Builds the API in backend/"
+  },
+  {
+   "role": "frontend",
+   "depends_on": [
+    "architect"
+   ],
+   "title": "Frontend builder",
+   "summary": "Builds the UI in frontend/"
+  },
+  {
+   "role": "integrator",
+   "depends_on": [
+    "backend",
+    "frontend"
+   ],
+   "title": "Integrator & QA",
+   "summary": "Wires everything together, tests, writes the README"
+  }
+ ]
+}
